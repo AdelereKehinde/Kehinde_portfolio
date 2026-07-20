@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import Image from "next/image";
 import { Menu, X, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,6 +28,23 @@ export default function Navbar() {
   const openCommandPalette = () => {
     const event = new CustomEvent("openCommandPalette");
     window.dispatchEvent(event);
+  };
+
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      event.preventDefault();
+      const sectionId = href.slice(1);
+      const target = document.getElementById(sectionId);
+
+      if (target) {
+        const offset = 88;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+        window.history.pushState(null, "", href);
+      }
+    }
+
+    setOpen(false);
   };
 
   return (
@@ -60,6 +77,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(event) => handleNavClick(event, link.href)}
               className="text-sm text-foreground/70 transition-colors hover:text-blue-400"
             >
               {link.label}
@@ -99,7 +117,7 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => handleNavClick(event, link.href)}
                   className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-white/5 hover:text-blue-400"
                 >
                   {link.label}

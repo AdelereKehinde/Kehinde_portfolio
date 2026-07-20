@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Heart, MessageCircle, Send, X } from "lucide-react";
+import { ArrowRight, Heart, MessageCircle, Send, Share2, X } from "lucide-react";
 import { getPosts, toggleLike, checkLike, addComment, getPost } from "@/app/lib/blog-actions";
 import type { BlogPost, BlogComment } from "@/app/lib/blog-data";
 
 function getSessionId() {
   if (typeof window === "undefined") return "";
-
   let sid = window.localStorage.getItem("portfolio_session_id");
-
   if (!sid) {
     sid = "sid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
     window.localStorage.setItem("portfolio_session_id", sid);
   }
-
   return sid;
 }
 
@@ -62,42 +59,23 @@ export default function BlogSection() {
   };
 
   const submitComment = async (e: React.FormEvent) => {
-  e.preventDefault();
-
-  if (!commentPost || !commentAuthor.trim() || !commentText.trim()) return;
-
-  setCommentLoading(true);
-
-  const newC = await addComment(
-    commentPost.id,
-    commentAuthor.trim(),
-    commentText.trim(),
-  );
-
-  // Update the opened comment modal
-  setCommentPost({
-    ...commentPost,
-    comments: [...(commentPost.comments || []), newC as BlogComment],
-  });
-
-  // Update the posts list and increment comment count
-  setPosts((prev) =>
-    prev.map((p) =>
-      p.id === commentPost.id
-        ? {
-            ...p,
-            comments: [...(p.comments || []), newC as BlogComment],
-            comment_count:
-              (((p as Record<string, unknown>).comment_count as number) || 0) + 1,
-          }
-        : p,
-    ),
-  );
-
-  setCommentAuthor("");
-  setCommentText("");
-  setCommentLoading(false);
-};
+    e.preventDefault();
+    if (!commentPost || !commentAuthor.trim() || !commentText.trim()) return;
+    setCommentLoading(true);
+    const newC = await addComment(commentPost.id, commentAuthor.trim(), commentText.trim());
+    if (!newC) { setCommentLoading(false); return; }
+    setCommentPost({ ...commentPost, comments: [...(commentPost.comments || []), newC as BlogComment] });
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === commentPost.id
+          ? { ...p, comments: [...(p.comments || []), newC as BlogComment], comment_count: ((p as Record<string, unknown>).comment_count as number || 0) + 1 }
+          : p,
+      ),
+    );
+    setCommentAuthor("");
+    setCommentText("");
+    setCommentLoading(false);
+  };
 
   return (
     <section id="blog" aria-labelledby="blog-heading" className="section-padding px-4 sm:px-6 lg:px-8">
@@ -126,9 +104,7 @@ export default function BlogSection() {
                 <div className="flex flex-1 flex-col p-4">
                   <div className="mb-2 flex flex-wrap gap-1.5">
                     {post.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="rounded-full border border-blue-400/20 bg-blue-500/10 px-2 py-0.5 text-[10px] text-blue-400">
-                        #{tag}
-                      </span>
+                      <span key={tag} className="rounded-full border border-blue-400/20 bg-blue-500/10 px-2 py-0.5 text-[10px] text-blue-400">#{tag}</span>
                     ))}
                   </div>
                   <h3 className="text-sm font-semibold text-foreground/90 leading-snug line-clamp-2">{post.title}</h3>
@@ -139,19 +115,16 @@ export default function BlogSection() {
                   <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-xs text-foreground/45">
                     <span>{new Date(post.created_at).toLocaleDateString()}</span>
                     <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handleLike(post)}
-                        className={`flex items-center gap-1 transition-colors ${likedMap[post.id] ? "text-red-400" : "hover:text-red-400"}`}
-                      >
+                      <button onClick={() => handleLike(post)} className={`flex items-center gap-1 transition-colors ${likedMap[post.id] ? "text-red-400" : "hover:text-red-400"}`}>
                         <Heart size={13} className={likedMap[post.id] ? "fill-red-400" : ""} />
                         <span>{post.likes}</span>
                       </button>
-                      <button
-                        onClick={() => openComments(post)}
-                        className="flex items-center gap-1 hover:text-blue-400 transition-colors"
-                      >
+                      <button onClick={() => openComments(post)} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
                         <MessageCircle size={13} />
                         <span>{(post as BlogPost & { comment_count?: number }).comment_count ?? post.comments?.length ?? 0}</span>
+                      </button>
+                      <button onClick={() => { if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: post.title, url: window.location.origin + "/blog/" + post.slug }); }} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
+                        <Share2 size={12} />
                       </button>
                     </div>
                   </div>
@@ -189,24 +162,9 @@ export default function BlogSection() {
               ))}
             </div>
             <form onSubmit={submitComment} className="mt-5 space-y-3 border-t border-white/10 pt-5">
-              <input
-                value={commentAuthor}
-                onChange={(e) => setCommentAuthor(e.target.value)}
-                placeholder="Your name"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs outline-none"
-              />
-              <textarea
-                value={commentText}
-                onChange={(e) => setCommentText(e.target.value)}
-                rows={2}
-                placeholder="Write a comment…"
-                className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs outline-none"
-              />
-              <button
-                type="submit"
-                disabled={commentLoading}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 text-xs font-medium text-white disabled:opacity-60"
-              >
+              <input value={commentAuthor} onChange={(e) => setCommentAuthor(e.target.value)} placeholder="Your name" className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs outline-none" />
+              <textarea value={commentText} onChange={(e) => setCommentText(e.target.value)} rows={2} placeholder="Write a comment…" className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs outline-none" />
+              <button type="submit" disabled={commentLoading} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 text-xs font-medium text-white disabled:opacity-60">
                 <Send size={12} /> {commentLoading ? "Posting…" : "Post"}
               </button>
             </form>

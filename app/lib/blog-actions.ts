@@ -33,25 +33,33 @@ function slugify(text: string) {
 export async function getPosts() {
   const sql = getSql();
   if (!sql) return [];
-  const rows = await sql`
-    SELECT blog_posts.*, COALESCE(comment_counts.count, 0) AS comment_count
-    FROM blog_posts
-    LEFT JOIN (
-      SELECT post_id, COUNT(*)::int AS count FROM blog_comments GROUP BY post_id
-    ) comment_counts ON blog_posts.id = comment_counts.post_id
-    ORDER BY created_at DESC
-  `;
-  return rows as unknown as (PostRow & { comment_count: number })[];
+  try {
+    const rows = await sql`
+      SELECT blog_posts.*, COALESCE(comment_counts.count, 0) AS comment_count
+      FROM blog_posts
+      LEFT JOIN (
+        SELECT post_id, COUNT(*)::int AS count FROM blog_comments GROUP BY post_id
+      ) comment_counts ON blog_posts.id = comment_counts.post_id
+      ORDER BY created_at DESC
+    `;
+    return rows as unknown as (PostRow & { comment_count: number })[];
+  } catch {
+    return [];
+  }
 }
 
 export async function getPost(slug: string) {
   const sql = getSql();
   if (!sql) return null;
-  const rows = await sql`SELECT * FROM blog_posts WHERE slug = ${slug}` as unknown as PostRow[];
-  if (rows.length === 0) return null;
-  const row = rows[0];
-  const commentRows = await sql`SELECT * FROM blog_comments WHERE post_id = ${row.id} ORDER BY created_at DESC` as unknown as CommentRow[];
-  return { ...row, comments: commentRows };
+  try {
+    const rows = await sql`SELECT * FROM blog_posts WHERE slug = ${slug}` as unknown as PostRow[];
+    if (rows.length === 0) return null;
+    const row = rows[0];
+    const commentRows = await sql`SELECT * FROM blog_comments WHERE post_id = ${row.id} ORDER BY created_at DESC` as unknown as CommentRow[];
+    return { ...row, comments: commentRows };
+  } catch {
+    return null;
+  }
 }
 
 export async function createPost(data: {
@@ -113,38 +121,52 @@ export async function deletePost(slug: string) {
 
 export async function toggleLike(postId: number, sessionId: string) {
   const sql = getSql();
-  if (!sql) throw new Error("DATABASE_URL not configured");
-  const existing = await sql`SELECT id FROM blog_likes WHERE post_id = ${postId} AND session_id = ${sessionId}` as unknown as { id: number }[];
-  if (existing.length > 0) {
-    await sql`DELETE FROM blog_likes WHERE id = ${existing[0].id}`;
-    await sql`UPDATE blog_posts SET likes = GREATEST(0, likes - 1) WHERE id = ${postId}`;
+  if (!sql) return { liked: false };
+  try {
+    const existing = await sql`SELECT id FROM blog_likes WHERE post_id = ${postId} AND session_id = ${sessionId}` as unknown as { id: number }[];
+    if (existing.length > 0) {
+      await sql`DELETE FROM blog_likes WHERE id = ${existing[0].id}`;
+      await sql`UPDATE blog_posts SET likes = GREATEST(0, likes - 1) WHERE id = ${postId}`;
+      return { liked: false };
+    }
+    await sql`INSERT INTO blog_likes (post_id, session_id) VALUES (${postId}, ${sessionId})`;
+    await sql`UPDATE blog_posts SET likes = likes + 1 WHERE id = ${postId}`;
+    return { liked: true };
+  } catch {
     return { liked: false };
   }
-  await sql`INSERT INTO blog_likes (post_id, session_id) VALUES (${postId}, ${sessionId})`;
-  await sql`UPDATE blog_posts SET likes = likes + 1 WHERE id = ${postId}`;
-  return { liked: true };
 }
 
 export async function addComment(postId: number, author: string, text: string) {
   const sql = getSql();
-  if (!sql) throw new Error("DATABASE_URL not configured");
-  const rows = await sql`
-    INSERT INTO blog_comments (post_id, author, text)
-    VALUES (${postId}, ${author}, ${text})
-    RETURNING *
-  ` as unknown as CommentRow[];
-  return rows[0];
+  if (!sql) return null;
+  try {
+    const rows = await sql`
+      INSERT INTO blog_comments (post_id, author, text)
+      VALUES (${postId}, ${author}, ${text})
+      RETURNING *
+    ` as unknown as CommentRow[];
+    return rows[0];
+  } catch {
+    return null;
+  }
 }
 
 export async function incrementViews(postId: number) {
   const sql = getSql();
   if (!sql) return;
-  await sql`UPDATE blog_posts SET views = views + 1 WHERE id = ${postId}`;
+  try {
+    await sql`UPDATE blog_posts SET views = views + 1 WHERE id = ${postId}`;
+  } catch {}
 }
 
 export async function checkLike(postId: number, sessionId: string) {
   const sql = getSql();
   if (!sql) return false;
-  const rows = await sql`SELECT id FROM blog_likes WHERE post_id = ${postId} AND session_id = ${sessionId}` as unknown as { id: number }[];
-  return rows.length > 0;
+  try {
+    const rows = await sql`SELECT id FROM blog_likes WHERE post_id = ${postId} AND session_id = ${sessionId}` as unknown as { id: number }[];
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
 }

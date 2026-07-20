@@ -55,7 +55,7 @@ export default function BlogPostPage() {
     setComment("");
   };
 
-  const shareLink = useMemo(() => (typeof window !== "undefined" ? window.location.href : ""), []);
+  const shareLink = useMemo(() => (typeof window !== "undefined" ? window.location.origin + window.location.pathname : ""), []);
 
   if (notFound) {
     return (

@@ -24,9 +24,26 @@ export default function BlogPostPage() {
   const [notFound, setNotFound] = useState(false);
   const [liked, setLiked] = useState(false);
   const [showComments, setShowComments] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [author, setAuthor] = useState("");
   const [comment, setComment] = useState("");
   const sessionId = useMemo(() => getSessionId(), []);
+
+  const handleShare = async (title: string) => {
+    const url = window.location.origin + window.location.pathname;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try { await navigator.share({ title, url }); } catch {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(url);
+        setShareFeedback("Link copied!");
+        setTimeout(() => setShareFeedback(null), 2000);
+      } catch {
+        setShareFeedback("Failed to copy link");
+        setTimeout(() => setShareFeedback(null), 2000);
+      }
+    }
+  };
 
   const loadPost = useCallback(async () => {
     if (!slug) return;
@@ -54,8 +71,6 @@ export default function BlogPostPage() {
     setAuthor("");
     setComment("");
   };
-
-  const shareLink = useMemo(() => (typeof window !== "undefined" ? window.location.origin + window.location.pathname : ""), []);
 
   if (notFound) {
     return (
@@ -102,9 +117,16 @@ export default function BlogPostPage() {
               <button onClick={() => setShowComments(true)} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
                 <MessageCircle size={15} /> {post.comments?.length || 0}
               </button>
-              <button onClick={() => navigator.share?.({ title: post.title, url: shareLink })} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
-                <Share2 size={14} /> Share
-              </button>
+              <div className="relative">
+                <button onClick={() => handleShare(post.title)} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
+                  <Share2 size={14} /> Share
+                </button>
+                {shareFeedback && (
+                  <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[10px] text-white shadow-lg">
+                    {shareFeedback}
+                  </span>
+                )}
+              </div>
             </div>
             <div className="prose prose-invert mt-10 max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
           </div>

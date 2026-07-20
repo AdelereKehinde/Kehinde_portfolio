@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useEffect, type MouseEvent } from "react";
+import { useState, useEffect, useCallback, type MouseEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
@@ -19,6 +21,8 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -31,19 +35,28 @@ export default function Navbar() {
     window.dispatchEvent(event);
   };
 
+  const isHome = pathname === "/";
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      const offset = 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+      window.history.pushState(null, "", `#${sectionId}`);
+    }
+  }, []);
+
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
       event.preventDefault();
       const sectionId = href.slice(1);
-      const target = document.getElementById(sectionId);
 
-      if (target) {
-        const offset = 88;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: "smooth" });
-        window.history.pushState(null, "", href);
+      if (isHome) {
+        scrollToSection(sectionId);
       } else {
-        window.location.hash = href;
+        router.push(`/${href}`);
+        return;
       }
     }
 
@@ -76,16 +89,27 @@ export default function Navbar() {
         </a>
 
         <div className="hidden items-center gap-6 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(event) => handleNavClick(event, link.href)}
-              className="text-sm text-foreground/70 transition-colors hover:text-blue-400"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) =>
+            link.href.startsWith("#") ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(event) => handleNavClick(event, link.href)}
+                className="text-sm text-foreground/70 transition-colors hover:text-blue-400"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="text-sm text-foreground/70 transition-colors hover:text-blue-400"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
           <button
             onClick={openCommandPalette}
             className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-foreground/50 transition-colors hover:border-blue-400/30 hover:text-foreground/80"
@@ -116,16 +140,27 @@ export default function Navbar() {
             className="overflow-hidden border-t border-white/5 glass md:hidden"
           >
             <div className="flex flex-col gap-2 px-4 py-4">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(event) => handleNavClick(event, link.href)}
-                  className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-white/5 hover:text-blue-400"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {links.map((link) =>
+                link.href.startsWith("#") ? (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(event) => handleNavClick(event, link.href)}
+                    className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-white/5 hover:text-blue-400"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-white/5 hover:text-blue-400"
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
               <button
                 onClick={() => { openCommandPalette(); setOpen(false); }}
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground/50 transition-colors hover:bg-white/5"

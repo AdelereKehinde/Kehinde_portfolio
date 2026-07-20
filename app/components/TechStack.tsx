@@ -1,8 +1,47 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, createElement } from "react";
 import { motion, useInView } from "framer-motion";
 import { Search } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+  SiNextdotjs, SiReact, SiTypescript, SiTailwindcss, SiVuedotjs,
+  SiNestjs, SiCss, SiJavascript, SiHtml5, SiFastapi, SiNodedotjs,
+  SiExpress, SiPostgresql, SiMongodb, SiSupabase, SiFlutter, SiDart,
+  SiDocker, SiVercel, SiGithubactions, SiFirebase, SiFigma,
+  SiGit, SiPython, SiFlask,
+} from "react-icons/si";
+import { RiOpenaiFill } from "react-icons/ri";
+
+const techIcons: Record<string, IconType> = {
+  "Next.js": SiNextdotjs,
+  React: SiReact,
+  TypeScript: SiTypescript,
+  "Tailwind CSS": SiTailwindcss,
+  "Vue JS": SiVuedotjs,
+  "Nest JS": SiNestjs,
+  CSS: SiCss,
+  JavaScript: SiJavascript,
+  HTML: SiHtml5,
+  "React Native": SiReact,
+  FastAPI: SiFastapi,
+  "Node.js": SiNodedotjs,
+  Express: SiExpress,
+  PostgreSQL: SiPostgresql,
+  MongoDB: SiMongodb,
+  Supabase: SiSupabase,
+  Flutter: SiFlutter,
+  Dart: SiDart,
+  Docker: SiDocker,
+  Vercel: SiVercel,
+  "GitHub Actions": SiGithubactions,
+  OpenAI: RiOpenaiFill,
+  Firebase: SiFirebase,
+  Figma: SiFigma,
+  Git: SiGit,
+  Python: SiPython,
+  Flask: SiFlask,
+};
 
 const allTechs = [
   { name: "Next.js", category: "Frontend" },
@@ -118,13 +157,16 @@ export default function TechStack() {
                 className="glass-card group flex flex-col items-center gap-2 p-4 text-center"
               >
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-lg font-bold transition-all duration-300 group-hover:scale-110"
+                  className="flex h-12 w-12 items-center justify-center rounded-lg transition-all duration-300 group-hover:scale-110"
                   style={{
                     backgroundColor: `${categoryColors[tech.category]}15`,
                     color: categoryColors[tech.category],
                   }}
                 >
-                  {tech.name.charAt(0)}
+                  {(() => {
+                    const Icon = techIcons[tech.name];
+                    return Icon ? createElement(Icon, { size: 24 }) : <span className="text-lg font-bold">{tech.name.charAt(0)}</span>;
+                  })()}
                 </div>
                 <span className="text-[10px] text-foreground/40">{tech.name}</span>
               </motion.div>

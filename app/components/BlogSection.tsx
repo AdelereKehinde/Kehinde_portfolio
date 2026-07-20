@@ -23,7 +23,24 @@ export default function BlogSection() {
   const [commentAuthor, setCommentAuthor] = useState("");
   const [commentText, setCommentText] = useState("");
   const [commentLoading, setCommentLoading] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const sessionId = useMemo(() => getSessionId(), []);
+
+  const handleShare = async (title: string, slug: string) => {
+    const url = window.location.origin + "/blog/" + slug;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try { await navigator.share({ title, url }); } catch {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(url);
+        setShareFeedback("Link copied!");
+        setTimeout(() => setShareFeedback(null), 2000);
+      } catch {
+        setShareFeedback("Failed to copy link");
+        setTimeout(() => setShareFeedback(null), 2000);
+      }
+    }
+  };
 
   useEffect(() => {
     getPosts()
@@ -123,9 +140,16 @@ export default function BlogSection() {
                         <MessageCircle size={13} />
                         <span>{(post as BlogPost & { comment_count?: number }).comment_count ?? post.comments?.length ?? 0}</span>
                       </button>
-                      <button onClick={() => { if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: post.title, url: window.location.origin + "/blog/" + post.slug }); }} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
-                        <Share2 size={12} />
-                      </button>
+                      <div className="relative">
+                        <button onClick={() => handleShare(post.title, post.slug)} className="flex items-center gap-1 hover:text-blue-400 transition-colors">
+                          <Share2 size={12} />
+                        </button>
+                        {shareFeedback && (
+                          <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[10px] text-white shadow-lg">
+                            {shareFeedback}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <Link href={`/blog/${post.slug}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-blue-400">

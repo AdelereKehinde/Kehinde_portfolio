@@ -19,6 +19,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kehinde.vercel.app"),
+  alternates: {
+    canonical: "https://kehinde.vercel.app",
+  },
   title: {
     default: "Kehinde Adelere | Full Stack Developer",
     template: "%s | Kehinde Adelere",
@@ -80,6 +83,10 @@ export const metadata: Metadata = {
     icon: "/portfolio.png",
     apple: "/portfolio.png",
   },
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+  ],
 };
 
 export default function RootLayout({

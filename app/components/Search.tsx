@@ -79,30 +79,39 @@ export default function Search() {
               </p>
             )}
             {filtered.map((item) => (
-              <a
+              <div
                 key={item.title}
-                href={item.href}
-                onClick={() => setOpen(false)}
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-foreground/60 transition-colors hover:bg-white/5"
               >
-                <div>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex-1"
+                >
                   <span>{item.title}</span>
                   <span className="ml-2 text-[10px] text-blue-400">{item.type}</span>
-                </div>
+                </a>
                 <div className="flex gap-1">
                   {item.github && (
                     <a
                       href={item.github}
                       target="_blank"
+                      rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="text-foreground/30 hover:text-blue-400"
                     >
                       <GitHubIcon className="h-3 w-3" />
                     </a>
                   )}
-                  <ExternalLink size={12} className="text-foreground/30" />
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="text-foreground/30 hover:text-blue-400"
+                  >
+                    <ExternalLink size={12} />
+                  </a>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </motion.div>

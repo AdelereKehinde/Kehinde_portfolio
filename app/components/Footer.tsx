@@ -130,6 +130,7 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-lg glass p-2.5 text-foreground/50 transition-colors hover:text-blue-400"
                   aria-label={social.label}
                 >
@@ -157,6 +158,7 @@ export default function Footer() {
       <a
         href="https://wa.me/2348142436225"
         target="_blank"
+        rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-600 text-white shadow-lg transition-all hover:scale-110 hover:shadow-green-500/30"
         aria-label="Chat on WhatsApp"
       >

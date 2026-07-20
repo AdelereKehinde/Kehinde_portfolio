@@ -36,7 +36,7 @@ export default function Resume() {
               <a
                 href="/resume/Adelere Cv.pdf"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 text-sm font-medium text-white transition-all hover:shadow-lg hover:shadow-blue-500/25"
               >
                 <Eye size={16} />

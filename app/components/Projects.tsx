@@ -233,6 +233,7 @@ function ProjectModal({
             <a
               href={project.live}
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-5 py-2.5 text-sm font-medium text-white transition-all hover:shadow-lg hover:shadow-blue-500/25"
             >
               <ExternalLink size={14} />
@@ -242,6 +243,7 @@ function ProjectModal({
           <a
             href={project.github}
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full glass border border-white/10 px-5 py-2.5 text-sm font-medium text-foreground/70 transition-all hover:border-blue-400/30"
           >
             <GitHubIcon className="h-3.5 w-3.5" />
@@ -305,6 +307,7 @@ export default function Projects() {
                       <a
                         href={project.live}
                         target="_blank"
+                        rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         className="rounded-full bg-white/20 p-2 backdrop-blur-sm transition-colors hover:bg-white/30"
                       >
@@ -314,6 +317,7 @@ export default function Projects() {
                     <a
                       href={project.github}
                       target="_blank"
+                      rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="rounded-full bg-white/20 p-2 backdrop-blur-sm transition-colors hover:bg-white/30"
                     >

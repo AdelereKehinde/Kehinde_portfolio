@@ -50,7 +50,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-16"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-28 md:pt-32 lg:px-8"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-purple-500/5 pointer-events-none" />
 
@@ -71,7 +71,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mb-6 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl"
+          className="mb-6 text-3xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl"
         >
           Hi, I&apos;m{" "}
           <span className="gradient-text">Kehinde Adelere</span>
@@ -84,7 +84,7 @@ export default function Hero() {
           variants={fadeUp}
           className="mb-8 min-h-[3rem]"
         >
-          <span className="text-xl text-foreground/60 sm:text-2xl md:text-3xl">
+          <span className="text-lg text-foreground/60 sm:text-2xl md:text-3xl">
             {roles[roleIndex].substring(0, charIndex)}
             <span className="inline-block w-[3px] animate-pulse bg-blue-400 ml-0.5 h-[1em]" />
           </span>
@@ -95,7 +95,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mx-auto mb-10 max-w-2xl text-base text-foreground/50 sm:text-lg"
+          className="mx-auto mb-10 max-w-2xl text-sm leading-7 text-foreground/50 sm:text-lg"
         >
           Building modern websites, mobile apps, and AI-powered solutions
           that help businesses grow. I craft digital experiences that blend
@@ -107,12 +107,12 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="flex flex-wrap items-center justify-center gap-4"
+          className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center"
         >
           <MagneticButton>
             <a
               href="#contact"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-3.5 text-sm font-medium text-white transition-all hover:shadow-lg hover:shadow-blue-500/25"
+              className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-3.5 text-sm font-medium text-white transition-all hover:shadow-lg hover:shadow-blue-500/25 sm:w-auto"
             >
               <Mail size={16} />
               Hire Me
@@ -121,7 +121,7 @@ export default function Hero() {
           <MagneticButton>
             <a
               href="#projects"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full glass border border-white/10 px-8 py-3.5 text-sm font-medium text-foreground/80 transition-all hover:border-blue-400/30 hover:text-blue-400"
+              className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full glass border border-white/10 px-8 py-3.5 text-sm font-medium text-foreground/80 transition-all hover:border-blue-400/30 hover:text-blue-400 sm:w-auto"
             >
               <Eye size={16} />
               View Projects
@@ -131,7 +131,7 @@ export default function Hero() {
             <a
               href="/resume/Adelere Cv.pdf"
               download="Adelere-Cv.pdf"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full glass border border-white/10 px-8 py-3.5 text-sm font-medium text-foreground/60 transition-all hover:border-purple-400/30 hover:text-purple-400"
+              className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full glass border border-white/10 px-8 py-3.5 text-sm font-medium text-foreground/60 transition-all hover:border-purple-400/30 hover:text-purple-400 sm:w-auto"
             >
               <Download size={16} />
               Download Resume

@@ -30,7 +30,7 @@ export default function About() {
               About Me
             </span>
           </div>
-          <h2 id="about-heading" className="mb-6 text-center text-3xl font-bold sm:text-4xl">
+          <h2 id="about-heading" className="mb-6 text-center text-2xl font-bold sm:text-3xl lg:text-4xl">
             Passionate About{" "}
             <span className="gradient-text">Building Solutions</span>
           </h2>
@@ -50,7 +50,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mx-auto mb-16 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mx-auto mb-16 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -66,9 +66,9 @@ export default function About() {
             ))}
           </div>
 
-          <div className="mx-auto max-w-4xl rounded-2xl glass-card overflow-hidden">
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl glass-card">
             <div className="grid md:grid-cols-2">
-              <div className="relative flex items-center justify-center p-8">
+              <div className="relative flex items-center justify-center p-6 sm:p-8">
                 <div className="relative h-64 w-64 overflow-hidden rounded-full">
                   <Image
                     src="/portfolio.png"
@@ -79,7 +79,7 @@ export default function About() {
                   />
                 </div>
               </div>
-              <div className="flex flex-col justify-center p-8">
+              <div className="flex flex-col justify-center p-6 sm:p-8">
                 <h3 className="mb-3 text-xl font-semibold">
                   What Makes Me Different?
                 </h3>

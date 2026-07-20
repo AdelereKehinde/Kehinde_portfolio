@@ -54,7 +54,7 @@ export default function Search() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl glass-card"
+          className="absolute right-0 top-full mt-2 w-[min(88vw,20rem)] overflow-hidden rounded-2xl glass-card sm:w-80"
         >
           <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
             <SearchIcon size={14} className="text-foreground/30" />

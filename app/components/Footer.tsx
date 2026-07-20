@@ -69,7 +69,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/5 px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-8 md:grid-cols-4">
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="mb-3 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5">
@@ -124,7 +124,7 @@ export default function Footer() {
             <h4 className="mb-3 text-sm font-semibold text-foreground/80">
               Connect
             </h4>
-            <div className="mb-4 flex gap-3">
+            <div className="mb-4 flex flex-wrap gap-3">
               {socials.map((social) => (
                 <a
                   key={social.label}

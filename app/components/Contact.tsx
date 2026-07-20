@@ -58,7 +58,7 @@ export default function Contact() {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              <div className="glass-card relative overflow-hidden rounded-[28px] border border-white/10 p-6 sm:p-8">
+              <div className="glass-card relative overflow-hidden rounded-[28px] border border-white/10 p-5 sm:p-6 lg:p-8">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.24),_transparent_45%)]" />
                 <div className="relative space-y-6">
                   <div className="space-y-3">
@@ -73,7 +73,7 @@ export default function Contact() {
                     </p>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
                     <a
                       href="mailto:adelerekehinde01@gmail.com"
                       className="group rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:border-blue-400/30 hover:bg-blue-500/10"
@@ -129,7 +129,7 @@ export default function Contact() {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
-              <form ref={formRef} onSubmit={handleSubmit} className="glass-card relative overflow-hidden rounded-[28px] border border-white/10 p-6 sm:p-8">
+              <form ref={formRef} onSubmit={handleSubmit} className="glass-card relative overflow-hidden rounded-[28px] border border-white/10 p-5 sm:p-6 lg:p-8">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(168,85,247,0.18),_transparent_35%)]" />
                 <div className="relative space-y-4">
                   <div className="mb-2">

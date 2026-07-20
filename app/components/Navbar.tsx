@@ -36,7 +36,7 @@ export default function Navbar() {
         scrolled ? "glass" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-3 sm:px-6 lg:px-8">
         <a href="#hero" className="flex items-center gap-3 text-xl font-bold">
           <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5">
             <Image
@@ -48,8 +48,8 @@ export default function Navbar() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="gradient-text">Kehinde</span>
-            <span className="text-[10px] uppercase tracking-[0.3em] text-foreground/40">
+            <span className="gradient-text text-sm sm:text-base">Kehinde</span>
+            <span className="text-[9px] uppercase tracking-[0.3em] text-foreground/40 sm:text-[10px]">
               Developer
             </span>
           </div>

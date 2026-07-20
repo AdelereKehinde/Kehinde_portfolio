@@ -41,6 +41,8 @@ export default function Navbar() {
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top, behavior: "smooth" });
         window.history.pushState(null, "", href);
+      } else {
+        window.location.hash = href;
       }
     }
 

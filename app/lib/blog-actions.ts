@@ -33,8 +33,15 @@ function slugify(text: string) {
 export async function getPosts() {
   const sql = getSql();
   if (!sql) return [];
-  const rows = await sql`SELECT * FROM blog_posts ORDER BY created_at DESC`;
-  return rows as unknown as PostRow[];
+  const rows = await sql`
+    SELECT blog_posts.*, COALESCE(comment_counts.count, 0) AS comment_count
+    FROM blog_posts
+    LEFT JOIN (
+      SELECT post_id, COUNT(*)::int AS count FROM blog_comments GROUP BY post_id
+    ) comment_counts ON blog_posts.id = comment_counts.post_id
+    ORDER BY created_at DESC
+  `;
+  return rows as unknown as (PostRow & { comment_count: number })[];
 }
 
 export async function getPost(slug: string) {

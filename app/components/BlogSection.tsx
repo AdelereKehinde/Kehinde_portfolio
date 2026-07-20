@@ -10,7 +10,7 @@ function getSessionId() {
   if (typeof window === "undefined") return "";
   let sid = window.localStorage.getItem("portfolio_session_id");
   if (!sid) {
-    sid = crypto.randomUUID();
+    sid = "sid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
     window.localStorage.setItem("portfolio_session_id", sid);
   }
   return sid;
@@ -58,7 +58,13 @@ export default function BlogSection() {
     setCommentLoading(true);
     const newC = await addComment(commentPost.id, commentAuthor.trim(), commentText.trim());
     setCommentPost({ ...commentPost, comments: [...(commentPost.comments || []), newC as BlogComment] });
-    setPosts((prev) => prev.map((p) => (p.id === commentPost.id ? { ...p, comments: [...(p.comments || []), newC as BlogComment] } : p)));
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === commentPost.id
+          ? { ...p, comments: [...(p.comments || []), newC as BlogComment], comment_count: ((p as Record<string, unknown>).comment_count as number || 0) + 1 }
+          : p,
+      ),
+    );
     setCommentAuthor("");
     setCommentText("");
     setCommentLoading(false);

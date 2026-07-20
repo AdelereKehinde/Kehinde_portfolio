@@ -11,7 +11,7 @@ function getSessionId() {
   if (typeof window === "undefined") return "";
   let sid = window.localStorage.getItem("portfolio_session_id");
   if (!sid) {
-    sid = crypto.randomUUID();
+    sid = "sid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
     window.localStorage.setItem("portfolio_session_id", sid);
   }
   return sid;

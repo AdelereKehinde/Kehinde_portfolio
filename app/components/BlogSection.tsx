@@ -29,39 +29,36 @@ export default function BlogSection() {
   const sessionId = useMemo(() => getSessionId(), []);
 
   useEffect(() => {
-    getPosts().then((data) => {
-      const p = data as BlogPost[];
-      setPosts(p);
-      p.forEach((post) => {
-        checkLike(post.id, sessionId).then((liked) => {
-          setLikedMap((prev) => ({ ...prev, [post.id]: liked }));
+    getPosts()
+      .then((data) => {
+        const p = data as BlogPost[];
+        setPosts(p);
+        p.forEach((post) => {
+          checkLike(post.id, sessionId).then((liked) => {
+            setLikedMap((prev) => ({ ...prev, [post.id]: liked }));
+          });
         });
-      });
-    });
+      })
+      .catch(() => {});
   }, [sessionId]);
 
- const handleLike = async (post: BlogPost) => {
-  const result = await toggleLike(post.id, sessionId);
+  const handleLike = async (post: BlogPost) => {
+    try {
+      const result = await toggleLike(post.id, sessionId);
+      setLikedMap((prev) => ({ ...prev, [post.id]: result.liked }));
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === post.id ? { ...p, likes: p.likes + (result.liked ? 1 : -1) } : p,
+        ),
+      );
+    } catch {}
+  };
 
-  setLikedMap((prev) => ({
-    ...prev,
-    [post.id]: result.liked,
-  }));
-
-  setPosts((prev) =>
-    prev.map((p) =>
-      p.id === post.id
-        ? {
-            ...p,
-            likes: p.likes + (result.liked ? 1 : -1),
-          }
-        : p,
-    ),
-  );
-};
   const openComments = async (post: BlogPost) => {
-    const full = await getPost(post.slug);
-    if (full) setCommentPost(full as BlogPost);
+    try {
+      const full = await getPost(post.slug);
+      if (full) setCommentPost(full as BlogPost);
+    } catch {}
   };
 
   const submitComment = async (e: React.FormEvent) => {

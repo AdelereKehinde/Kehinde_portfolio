@@ -8,11 +8,14 @@ import type { BlogPost, BlogComment } from "@/app/lib/blog-data";
 
 function getSessionId() {
   if (typeof window === "undefined") return "";
+
   let sid = window.localStorage.getItem("portfolio_session_id");
+
   if (!sid) {
     sid = "sid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
     window.localStorage.setItem("portfolio_session_id", sid);
   }
+
   return sid;
 }
 
@@ -37,38 +40,67 @@ export default function BlogSection() {
     });
   }, [sessionId]);
 
-  const handleLike = async (post: BlogPost) => {
-    const result = await toggleLike(post.id, sessionId);
-    setLikedMap((prev) => ({ ...prev, [post.id]: result.liked }));
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === post.id ? { ...p, likes: p.likes + (result.liked ? 1 : -1) } : p,
-      ),
-    );
-  };
+ const handleLike = async (post: BlogPost) => {
+  const result = await toggleLike(post.id, sessionId);
 
+  setLikedMap((prev) => ({
+    ...prev,
+    [post.id]: result.liked,
+  }));
+
+  setPosts((prev) =>
+    prev.map((p) =>
+      p.id === post.id
+        ? {
+            ...p,
+            likes: p.likes + (result.liked ? 1 : -1),
+          }
+        : p,
+    ),
+  );
+};
   const openComments = async (post: BlogPost) => {
     const full = await getPost(post.slug);
     if (full) setCommentPost(full as BlogPost);
   };
 
   const submitComment = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!commentPost || !commentAuthor.trim() || !commentText.trim()) return;
-    setCommentLoading(true);
-    const newC = await addComment(commentPost.id, commentAuthor.trim(), commentText.trim());
-    setCommentPost({ ...commentPost, comments: [...(commentPost.comments || []), newC as BlogComment] });
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === commentPost.id
-          ? { ...p, comments: [...(p.comments || []), newC as BlogComment], comment_count: ((p as Record<string, unknown>).comment_count as number || 0) + 1 }
-          : p,
-      ),
-    );
-    setCommentAuthor("");
-    setCommentText("");
-    setCommentLoading(false);
-  };
+  e.preventDefault();
+
+  if (!commentPost || !commentAuthor.trim() || !commentText.trim()) return;
+
+  setCommentLoading(true);
+
+  const newC = await addComment(
+    commentPost.id,
+    commentAuthor.trim(),
+    commentText.trim(),
+  );
+
+  // Update the opened comment modal
+  setCommentPost({
+    ...commentPost,
+    comments: [...(commentPost.comments || []), newC as BlogComment],
+  });
+
+  // Update the posts list and increment comment count
+  setPosts((prev) =>
+    prev.map((p) =>
+      p.id === commentPost.id
+        ? {
+            ...p,
+            comments: [...(p.comments || []), newC as BlogComment],
+            comment_count:
+              (((p as Record<string, unknown>).comment_count as number) || 0) + 1,
+          }
+        : p,
+    ),
+  );
+
+  setCommentAuthor("");
+  setCommentText("");
+  setCommentLoading(false);
+};
 
   return (
     <section id="blog" aria-labelledby="blog-heading" className="section-padding px-4 sm:px-6 lg:px-8">

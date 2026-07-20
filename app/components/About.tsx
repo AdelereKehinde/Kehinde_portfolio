@@ -6,10 +6,10 @@ import { Code, Smartphone, Brain, Globe } from "lucide-react";
 import Image from "next/image";
 
 const highlights = [
-  { icon: Code, label: "Web Apps", value: "50+" },
+  { icon: Code, label: "Projects Completed", value: "30+" },
   { icon: Smartphone, label: "Mobile Apps", value: "15+" },
-  { icon: Brain, label: "AI Projects", value: "10+" },
-  { icon: Globe, label: "Countries", value: "8+" },
+  { icon: Brain, label: "Business Solutions", value: "10+" },
+  { icon: Globe, label: "Towns Served", value: "2" },
 ];
 
 export default function About() {
@@ -90,7 +90,7 @@ export default function About() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
-                    Strong focus on AI integration and intelligent solutions
+                    Focused on practical digital products that solve real problems
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />

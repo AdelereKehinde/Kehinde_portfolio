@@ -6,10 +6,10 @@ import { Code2, Users, Globe, Clock, GitBranch, Zap } from "lucide-react";
 import AnimatedCounter from "./AnimatedCounter";
 
 const stats = [
-  { icon: Code2, value: 50, suffix: "+", label: "Projects Completed" },
-  { icon: Users, value: 20, suffix: "+", label: "Happy Clients" },
-  { icon: Globe, value: 8, suffix: "+", label: "Countries Served" },
-  { icon: Clock, value: 4, suffix: "+", label: "Years Experience" },
+  { icon: Code2, value: 20, suffix: "+", label: "Projects Completed" },
+  { icon: Users, value: 5, suffix: "+", label: "Happy Clients" },
+  { icon: Globe, value: 2, suffix: "+", label: "Countries Served" },
+  { icon: Clock, value: 5, suffix: "+", label: "Years Experience" },
   { icon: GitBranch, value: 500, suffix: "K+", label: "Lines of Code" },
   { icon: Zap, value: 30, suffix: "+", label: "Technologies Used" },
 ];

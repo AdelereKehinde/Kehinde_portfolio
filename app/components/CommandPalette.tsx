@@ -15,6 +15,7 @@ const items = [
   { label: "FAQ", href: "#faq", category: "Pages" },
   { label: "Tech Stack", href: "#techstack", category: "Pages" },
   { label: "Resume", href: "#resume", category: "Pages" },
+  { label: "Blog", href: "/blog", category: "Pages" },
   { label: "View Resume", href: "/resume/Adelere Cv.pdf", category: "Actions" },
   { label: "Send Email", href: "mailto:adelerekehinde01@gmail.com", category: "Actions" },
   { label: "Call Phone", href: "tel:+2348142436225", category: "Actions" },
@@ -68,7 +69,7 @@ export default function CommandPalette() {
       const item = filtered[activeIdx];
       if (item.href.startsWith("#")) {
         document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
-      } else if (item.href.startsWith("mailto:") || item.href.startsWith("tel:")) {
+      } else if (item.href.startsWith("mailto:") || item.href.startsWith("tel:") || item.href.startsWith("/")) {
         window.location.href = item.href;
       } else {
         window.open(item.href, "_blank");
@@ -126,7 +127,7 @@ export default function CommandPalette() {
                   onClick={() => {
                     if (item.href.startsWith("#")) {
                       document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
-                    } else if (item.href.startsWith("mailto:") || item.href.startsWith("tel:")) {
+                    } else if (item.href.startsWith("mailto:") || item.href.startsWith("tel:") || item.href.startsWith("/")) {
                       window.location.href = item.href;
                     } else {
                       window.open(item.href, "_blank");

@@ -12,6 +12,7 @@ import TechStack from "@/app/components/TechStack";
 import Certifications from "@/app/components/Certifications";
 import Awards from "@/app/components/Awards";
 import OpenSource from "@/app/components/OpenSource";
+import BlogSection from "@/app/components/BlogSection";
 import Resume from "@/app/components/Resume";
 import Contact from "@/app/components/Contact";
 import FAQ from "@/app/components/FAQ";
@@ -35,6 +36,7 @@ export default function Home() {
       <Certifications />
       <Awards />
       <OpenSource />
+      <BlogSection />
       <Resume />
       <Contact />
       <FAQ />

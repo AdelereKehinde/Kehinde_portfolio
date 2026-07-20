@@ -26,6 +26,7 @@ const searchableItems = [
   { title: "Services", type: "Page", href: "#services" },
   { title: "Experience", type: "Page", href: "#experience" },
   { title: "Tech Stack", type: "Page", href: "#techstack" },
+  { title: "Blog", type: "Page", href: "/blog" },
   { title: "Contact", type: "Page", href: "#contact" },
 ];
 

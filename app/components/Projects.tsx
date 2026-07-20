@@ -88,17 +88,6 @@ const projects = [
     ],
   },
   {
-    title: "PickEAT",
-    description:
-      "A food delivery application connecting users with local restaurants. Built with React Native, NestJS, and FastAPI.",
-    image: "/pickeat.png",
-    tags: ["React Native", "NestJS", "FastAPI", "PostgreSQL"],
-    github: "https://github.com/AdelereKehinde/pickeat-frontend",
-    challenges: "Real-time order tracking and payment integration.",
-    solutions: "Used WebSockets for live tracking and secure payment gateways.",
-    features: ["Restaurant Discovery", "Real-time Tracking", "In-app Payments"],
-  },
-  {
     title: "Church Website",
     description:
       "Official church website with ministry info, events, and sermons. Built with Vue.js and FastAPI.",

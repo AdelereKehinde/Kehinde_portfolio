@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/app/providers/ThemeProvider";
 import Navbar from "@/app/components/Navbar";
@@ -27,19 +27,21 @@ export const metadata: Metadata = {
     template: "%s | Kehinde Adelere",
   },
   description:
-    "Full Stack Developer specializing in Next.js, React, React Native, Flutter, FastAPI, and AI solutions. Building modern web and mobile applications that help businesses grow.",
+    "Kehinde Adelere is a full stack developer building modern web apps, mobile apps, and AI-powered products with Next.js, React, React Native, Flutter, and FastAPI.",
   keywords: [
     "Kehinde Adelere",
     "Full Stack Developer",
     "Next.js Developer",
     "React Developer",
-    "React Native",
-    "Flutter",
-    "FastAPI",
+    "React Native Developer",
+    "Flutter Developer",
+    "FastAPI Developer",
     "Web Developer",
     "Mobile Developer",
-    "AI Solutions",
+    "AI Solutions Engineer",
+    "Portfolio Website",
     "Nigeria Developer",
+    "Software Engineer",
   ],
   authors: [{ name: "Kehinde Adelere" }],
   creator: "Kehinde Adelere",
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Kehinde Adelere Portfolio",
     title: "Kehinde Adelere | Full Stack Developer",
     description:
-      "Full Stack Developer specializing in Next.js, React, React Native, Flutter, FastAPI, and AI solutions.",
+      "Full stack developer creating high-performing web apps, mobile apps, and AI-powered solutions with Next.js, React, React Native, Flutter, and FastAPI.",
     images: [
       {
         url: "/portfolio.png",
@@ -64,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kehinde Adelere | Full Stack Developer",
     description:
-      "Full Stack Developer specializing in Next.js, React, React Native, Flutter, FastAPI, and AI solutions.",
+      "Full stack developer creating high-performing web apps, mobile apps, and AI-powered solutions with Next.js, React, React Native, Flutter, and FastAPI.",
     images: ["/portfolio.png"],
     creator: "@AdelereK67083",
   },
@@ -83,6 +85,9 @@ export const metadata: Metadata = {
     icon: "/portfolio.png",
     apple: "/portfolio.png",
   },
+};
+
+export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#020617" },
     { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
@@ -94,32 +99,51 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Kehinde Adelere",
-    url: "https://kehinde.vercel.app",
-    image: "/portfolio.png",
-    sameAs: [
-      "https://github.com/AdelereKehinde",
-      "https://ng.linkedin.com/kehinde-adelere22b7133a8",
-      "https://medium.com/@adelerekehinde2",
-      "https://twitter.com/AdelereK67083",
-    ],
-    jobTitle: "Full Stack Developer",
-    knowsAbout: [
-      "Next.js",
-      "React",
-      "React Native",
-      "Flutter",
-      "FastAPI",
-      "TypeScript",
-      "PostgreSQL",
-      "MongoDB",
-      "AI",
-      "Machine Learning",
-    ],
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Kehinde Adelere",
+      url: "https://kehinde.vercel.app",
+      image: "https://kehinde.vercel.app/portfolio.png",
+      sameAs: [
+        "https://github.com/AdelereKehinde",
+        "https://ng.linkedin.com/kehinde-adelere22b7133a8",
+        "https://medium.com/@adelerekehinde2",
+        "https://twitter.com/AdelereK67083",
+      ],
+      jobTitle: "Full Stack Developer",
+      description:
+        "Full stack developer building modern web apps, mobile apps, and AI-powered solutions with Next.js, React, React Native, Flutter, and FastAPI.",
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "React Native",
+        "Flutter",
+        "FastAPI",
+        "TypeScript",
+        "PostgreSQL",
+        "MongoDB",
+        "AI",
+        "Machine Learning",
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: "Independent Developer",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Kehinde Adelere Portfolio",
+      url: "https://kehinde.vercel.app",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://kehinde.vercel.app/#projects",
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ];
 
   return (
     <html

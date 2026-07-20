@@ -49,6 +49,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      aria-labelledby="hero-heading"
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-16"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-purple-500/5 pointer-events-none" />
@@ -65,6 +66,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1
+          id="hero-heading"
           custom={1}
           initial="hidden"
           animate="visible"

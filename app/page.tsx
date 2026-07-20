@@ -20,7 +20,7 @@ import Footer from "@/app/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <main id="top" itemScope itemType="https://schema.org/WebPage">
       <Background3D />
       <Hero />
       <About />
@@ -40,6 +40,6 @@ export default function Home() {
       <FAQ />
       <CTA />
       <Footer />
-    </>
+    </main>
   );
 }

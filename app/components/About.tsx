@@ -17,7 +17,7 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="section-padding relative px-4 sm:px-6 lg:px-8">
+    <section id="about" aria-labelledby="about-heading" className="section-padding relative px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <motion.div
           ref={ref}
@@ -30,7 +30,7 @@ export default function About() {
               About Me
             </span>
           </div>
-          <h2 className="mb-6 text-center text-3xl font-bold sm:text-4xl">
+          <h2 id="about-heading" className="mb-6 text-center text-3xl font-bold sm:text-4xl">
             Passionate About{" "}
             <span className="gradient-text">Building Solutions</span>
           </h2>

@@ -16,6 +16,33 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function getSmtpConfig() {
+  const hostValue = process.env.SMTP_HOST?.trim();
+  const serviceValue = process.env.SMTP_SERVICE?.trim();
+  const userValue = process.env.SMTP_USER?.trim();
+  const passValue = process.env.SMTP_PASS?.trim();
+  const fromValue = process.env.SMTP_FROM?.trim();
+  const toValue = process.env.CONTACT_EMAIL?.trim();
+
+  const isLocalHost = ["127.0.0.1", "localhost", "0.0.0.0"].includes(
+    hostValue?.toLowerCase() || "",
+  );
+
+  const host = hostValue && !isLocalHost ? hostValue : serviceValue === "outlook" ? "smtp.office365.com" : "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = port === 465;
+
+  return {
+    host,
+    port,
+    secure,
+    user: userValue,
+    pass: passValue,
+    from: fromValue || userValue,
+    to: toValue || "adelerekehinde01@gmail.com",
+  };
+}
+
 export async function sendEmail(formData: FormData): Promise<SendEmailResult> {
   const name = formData.get("name")?.toString().trim();
   const email = formData.get("email")?.toString().trim();
@@ -29,13 +56,22 @@ export async function sendEmail(formData: FormData): Promise<SendEmailResult> {
     return { success: false, error: "Invalid email address" };
   }
 
+  const smtpConfig = getSmtpConfig();
+
+  if (!smtpConfig.user || !smtpConfig.pass || !smtpConfig.host) {
+    return {
+      success: false,
+      error: "SMTP credentials are not configured for the production environment.",
+    };
+  }
+
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: false,
+    host: smtpConfig.host,
+    port: smtpConfig.port,
+    secure: smtpConfig.secure,
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      user: smtpConfig.user,
+      pass: smtpConfig.pass,
     },
   });
 
@@ -46,8 +82,8 @@ export async function sendEmail(formData: FormData): Promise<SendEmailResult> {
   try {
     await transporter.verify();
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: process.env.CONTACT_EMAIL || "adelerekehinde01@gmail.com",
+      from: smtpConfig.from,
+      to: smtpConfig.to,
       replyTo: email,
       subject: `New portfolio inquiry from ${name}`,
       text: `New portfolio inquiry\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,

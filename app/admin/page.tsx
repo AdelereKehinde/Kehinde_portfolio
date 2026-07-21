@@ -33,7 +33,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const authed = window.localStorage.getItem("portfolio_admin_auth") === "1";
+      const authed = window.sessionStorage.getItem("portfolio_admin_auth") === "1";
       setAuthenticated(authed);
       if (authed) fetchPosts();
     }
@@ -46,7 +46,7 @@ export default function AdminPage() {
     try {
       const ok = await loginAdmin(email, password);
       if (ok) {
-        window.localStorage.setItem("portfolio_admin_auth", "1");
+        window.sessionStorage.setItem("portfolio_admin_auth", "1");
         setAuthenticated(true);
         fetchPosts();
       } else {
@@ -60,7 +60,7 @@ export default function AdminPage() {
   };
 
   const logout = () => {
-    window.localStorage.removeItem("portfolio_admin_auth");
+    window.sessionStorage.removeItem("portfolio_admin_auth");
     setAuthenticated(false);
   };
 
@@ -127,10 +127,10 @@ export default function AdminPage() {
 
   if (!authenticated) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-4 py-24">
-        <div className="w-full max-w-md rounded-[32px] border border-white/10 glass-card p-6 sm:p-8">
-          <p className="text-xs uppercase tracking-[0.3em] text-blue-400">Admin Access</p>
-          <h1 className="mt-3 text-3xl font-bold">Login</h1>
+      <main className="flex min-h-screen items-center justify-center px-4 py-16 sm:py-24">
+        <div className="w-full max-w-md rounded-[32px] border border-white/10 glass-card p-5 sm:p-8">
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-blue-400">Admin Access</p>
+          <h1 className="mt-3 text-2xl sm:text-3xl font-bold">Login</h1>
           <p className="mt-3 text-sm text-foreground/60">Enter your admin credentials to manage the blog.</p>
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <input
@@ -162,26 +162,26 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-24 sm:px-6 lg:px-8">
+    <main className="min-h-screen px-3 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-blue-400">Admin Dashboard</p>
-            <h1 className="mt-2 text-3xl font-bold">Manage your blog</h1>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-blue-400">Admin Dashboard</p>
+            <h1 className="mt-2 text-2xl sm:text-3xl font-bold">Manage your blog</h1>
           </div>
-          <div className="flex gap-3">
-            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm">
+          <div className="flex gap-2 sm:gap-3">
+            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 sm:px-4 py-2 text-xs sm:text-sm">
               View blog
             </Link>
-            <button onClick={logout} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm">
-              <LogOut size={15} /> Logout
+            <button onClick={logout} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 sm:px-4 py-2 text-xs sm:text-sm">
+              <LogOut size={14} /> Logout
             </button>
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <section className="glass-card rounded-[28px] border border-white/10 p-5 sm:p-6">
-            <h2 className="mb-4 text-xl font-semibold">
+        <div className="grid gap-6 lg:gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <section className="glass-card rounded-[24px] sm:rounded-[28px] border border-white/10 p-4 sm:p-6">
+            <h2 className="mb-4 text-lg sm:text-xl font-semibold">
               {editingSlug ? "Edit post" : "Create new post"}
             </h2>
             {error && (
@@ -244,8 +244,8 @@ export default function AdminPage() {
             </div>
           </section>
 
-          <section className="glass-card rounded-[28px] border border-white/10 p-5 sm:p-6">
-            <h2 className="mb-4 text-xl font-semibold">Posts ({posts.length})</h2>
+          <section className="glass-card rounded-[24px] sm:rounded-[28px] border border-white/10 p-4 sm:p-6">
+            <h2 className="mb-4 text-lg sm:text-xl font-semibold">Posts ({posts.length})</h2>
             {posts.length === 0 ? (
               <p className="text-sm text-foreground/60">No posts yet. Create your first one!</p>
             ) : (

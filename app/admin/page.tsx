@@ -4,16 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Loader2, Pencil, Plus, Trash2, LogOut } from "lucide-react";
 import { getPosts, createPost, updatePost, deletePost } from "@/app/lib/blog-actions";
+import { loginAdmin } from "@/app/actions/adminAuth";
 import type { BlogPost } from "@/app/lib/blog-data";
-
-const ADMIN_EMAIL = "adelerekehinde01@gmail.com";
-const ADMIN_PASSWORD = "197012";
 
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [draft, setDraft] = useState({
     title: "",
@@ -40,15 +39,23 @@ export default function AdminPage() {
     }
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError("");
-    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      window.localStorage.setItem("portfolio_admin_auth", "1");
-      setAuthenticated(true);
-      fetchPosts();
-    } else {
-      setLoginError("Invalid email or password");
+    setIsLoggingIn(true);
+    try {
+      const ok = await loginAdmin(email, password);
+      if (ok) {
+        window.localStorage.setItem("portfolio_admin_auth", "1");
+        setAuthenticated(true);
+        fetchPosts();
+      } else {
+        setLoginError("Invalid email or password");
+      }
+    } catch {
+      setLoginError("Something went wrong. Try again.");
+    } finally {
+      setIsLoggingIn(false);
     }
   };
 
@@ -143,9 +150,10 @@ export default function AdminPage() {
             {loginError && <p className="text-xs text-red-400">{loginError}</p>}
             <button
               type="submit"
-              className="w-full rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-5 py-3 text-sm font-medium text-white"
+              disabled={isLoggingIn}
+              className="w-full rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-5 py-3 text-sm font-medium text-white disabled:opacity-60"
             >
-              Login
+              {isLoggingIn ? <Loader2 size={15} className="animate-spin mx-auto" /> : "Login"}
             </button>
           </form>
         </div>
